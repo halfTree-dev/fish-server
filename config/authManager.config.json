@@ -1,0 +1,5 @@
+{
+    "superadmin_authkey_env_name": "SUPERADMIN_AUTHKEY",
+    "admin_authkey_env_name": "ADMIN_AUTHKEY",
+    "user_authkey_env_name": "USER_AUTHKEY"
+}

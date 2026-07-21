@@ -1,0 +1,11 @@
+{
+    "mqtt_broker": "mqtt://127.0.0.1",
+    "mqtt_port": 19961,
+    "mqtt_user_name": "fish",
+    "mqtt_password_env_name": "MQTT_PASS",
+
+    "client_register_topic": "fish/client/register/+",
+    "client_status_topic": "fish/client/status/+",
+    "server_register_topic": "fish/server/register",
+    "server_command_topic": "fish/server/command"
+}

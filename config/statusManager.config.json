@@ -1,0 +1,6 @@
+{
+    "server_watchdog_timeout_ms": 15000,
+    "server_register_send_interval_ms": 3000,
+    "server_name": "fish-server",
+    "server_version": "1.0.0"
+}
