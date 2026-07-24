@@ -88,8 +88,49 @@
 - mechanical-arm
     位于 ROV 上的机械手控制
 
+    function 结构体
+    ```json
+    "functions": [
+        { "function_name": "mechanical-arm" },
+    ]
+    ```
+
+    命令结构
+    ```json
+    "command": {
+        "command_type": "mechanical_arm_control",
+        "parameters": {
+            "mechanical_arm_enable": true | false,
+            "mechanical_arm_action": "stretch" | "shrink",
+        }
+    }
+    ```
+    机械手控制板块中，首先有按键 “启动机械手舵机” 和 “关停机械手舵机”，
+    这两个按键将发送这样的指令
+    ```json
+    "command": {
+        "command_type": "mechanical_arm_control",
+        "parameters": {
+            "mechanical_arm_enable": true | false,
+        }
+    }
+    ```
+
+    然后有按键 “张开” 和 “缩紧” 两个按键
+    这两个按键将发送这样的指令
+    ```json
+    "command": {
+        "command_type": "mechanical_arm_control",
+        "parameters": {
+            "mechanical_arm_action": "stretch" | "shrink",
+        }
+    }
+    ```
+
+    没有因此要回传的数据结构
+
 - light
-    位于 USV 上的灯光控制
+    位于 ROV 上的灯光控制
 
     function 结构体
     ```json
@@ -98,9 +139,42 @@
     ]
     ```
 
-    没有主动命令
+    命令结构
+    ```json
+    "command": {
+        "command_type": "light_control",
+        "parameters": {
+            "light_enable": true | false,
+            "light1_intensity": 0.2,
+            "light2_intensity": 0.2,
+        }
+    }
+    ```
+    灯光控制板块中，首先有按键 “启动灯光” 和 “关停灯光”，
+    这两个按键将发送这样的指令
+    ```json
+    "command": {
+        "command_type": "light_control",
+        "parameters": {
+            "light_enable": true | false,
+        }
+    }
+    ```
+
+    然后有两个滑动进度条，标签分别为灯光 1 和 灯光 2
+    根据灯光 1 和 2 进度条的进度，归一化强度到 0 至 1，然后有个按钮 “发送灯光强度”，发送以下格式的指令
+    ```json
+    "command": {
+        "command_type": "light_control",
+        "parameters": {
+            "light1_intensity": 0.2,
+            "light2_intensity": 0.2,
+        }
+    }
+    ```
 
     没有因此要回传的数据结构
+
 
 - camera-rov-original
     位于 ROV 上的原始视频流
@@ -208,6 +282,7 @@ rtcpAddress: :29965
 # WebRTC 服务于 29966
 webrtc: true
 webrtcAddress: :29966
+webrtcAllowOrigins: <公网上的 IP 地址>
 
 # 内部 API 开放，服务于 29970
 api: yes

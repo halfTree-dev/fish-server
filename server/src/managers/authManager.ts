@@ -19,10 +19,6 @@ interface CommandCheckResult {
     reason?: "unauthorized" | "forbidden" | "not_holder";
 }
 
-function sha256(value: string): string {
-    return crypto.createHash("sha256").update(value, "utf8").digest("hex");
-}
-
 class AuthManager {
     // 存放各级别 authKey
     private hashedKeys: { user: string; admin: string; superadmin: string } = {
@@ -55,9 +51,9 @@ class AuthManager {
         }
 
         this.hashedKeys = {
-            user: userRaw ? sha256(userRaw) : "",
-            admin: adminRaw ? sha256(adminRaw) : "",
-            superadmin: superadminRaw ? sha256(superadminRaw) : ""
+            user: userRaw,
+            admin: adminRaw,
+            superadmin: superadminRaw
         };
 
         this.registerListeners();

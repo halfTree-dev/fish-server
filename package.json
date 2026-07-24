@@ -6,6 +6,10 @@
     "install:all": "npm install && cd client && npm install && cd ../server && npm install"
   },
   "devDependencies": {
-    "concurrently": "^10.0.3"
+    "concurrently": "^9.2.4"
+  },
+  "dependencies": {
+    "crypto-js": "^4.2.0",
+    "js-sha256": "^0.12.0"
   }
 }

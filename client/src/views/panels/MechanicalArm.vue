@@ -1,82 +1,125 @@
 <template>
-  <div>
-    <section>
-      <h3>ROV 机械手控制</h3>
-      <p class="muted">
-        位于 ROV 上的机械手。命令协议尚未定义，本面板暂为结构化占位，
-        待协议明确后替换为实际控制 UI。
-      </p>
-      <div class="meta-grid">
-        <div class="data-item">功能组：<code>{{ fn.function_name }}</code></div>
-        <div class="data-item">附加字段：<code>{{ metaKeys }}</code></div>
-      </div>
-    </section>
+  <div class="arm-panel">
+    <h3>ROV 机械手控制</h3>
 
-    <section>
-      <h4>机械手状态（原始）</h4>
-      <pre class="raw-pre">{{ armStateText }}</pre>
-    </section>
-
-    <section>
-      <div class="placeholder-actions">
-        <button type="button" disabled>（待协议定义）激活</button>
-        <button type="button" disabled>（待协议定义）复位</button>
+    <div class="control-card">
+      <div class="control-group">
+        <div class="group-title">舵机启停</div>
+        <div class="action-bar">
+          <button
+            type="button"
+            class="primary"
+            :disabled="!store.isControlActive"
+            @click="enableArm(true)"
+          >
+            启动机械手舵机
+          </button>
+          <button
+            type="button"
+            :disabled="!store.isControlActive"
+            @click="enableArm(false)"
+          >
+            关停机械手舵机
+          </button>
+        </div>
       </div>
-    </section>
+
+      <div class="control-group">
+        <div class="group-title">机械手动作</div>
+        <div class="action-bar">
+          <button
+            type="button"
+            :disabled="!store.isControlActive"
+            @click="armAction('stretch')"
+          >
+            张开
+          </button>
+          <button
+            type="button"
+            :disabled="!store.isControlActive"
+            @click="armAction('shrink')"
+          >
+            缩紧
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 import { useAppStore } from '../../stores/app'
 import type { ClientFunction } from '../../stores/app'
+import { getSocketClient } from '../../service/socket'
 
-const props = defineProps<{ fn: ClientFunction }>()
+defineProps<{ fn: ClientFunction }>()
 
 const store = useAppStore()
+const route = useRoute()
 
-const metaKeys = computed(() => {
-    const keys = Object.keys(props.fn ?? {}).filter((k) => k !== 'function_name')
-    return keys.length ? keys.join(', ') : '(无)'
-})
+function enableArm(on: boolean) {
+    if (!store.isControlActive) return
+    getSocketClient()?.sendCommand(route.params.id as string, 'mechanical_arm_control', {
+        mechanical_arm_enable: on
+    })
+}
 
-const armStateText = computed(() => {
-    const data = store.currentData?.mechanical_arm_data
-    return JSON.stringify(data ?? {}, null, 2)
-})
+function armAction(action: 'stretch' | 'shrink') {
+    if (!store.isControlActive) return
+    getSocketClient()?.sendCommand(route.params.id as string, 'mechanical_arm_control', {
+        mechanical_arm_action: action
+    })
+}
 </script>
 
 <style scoped>
-.meta-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 8px;
+.arm-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.data-item {
-  background: #21262d;
+h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #f0f6fc;
+}
+
+.control-card {
+  background: #161b22;
   border: 1px solid #30363d;
-  padding: 8px 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.raw-pre {
-  padding: 10px;
-  font-family: ui-monospace, Consolas, monospace;
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.group-title {
   font-size: 13px;
-  overflow: auto;
-  max-height: 240px;
+  font-weight: 600;
+  color: #c9d1d9;
 }
 
-.placeholder-actions {
+.action-bar {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
 }
 
-@media (max-width: 900px) {
-  .meta-grid {
-    grid-template-columns: 1fr;
-  }
+.action-bar .primary {
+  border-color: #1f6feb;
+  background: rgba(31, 111, 235, 0.2);
+  color: #79c0ff;
+}
+
+.action-bar .primary:hover:not(:disabled) {
+  background: rgba(31, 111, 235, 0.32);
 }
 </style>

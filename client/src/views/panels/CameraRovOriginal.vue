@@ -1,70 +1,112 @@
 <template>
-  <div>
+  <div class="camera-usv-panel">
     <section>
-      <h3>ROV 原始视频流</h3>
-      <p class="muted">
-        该原始流来自 ROV，经 MediaMTX 转发，前端经 WebRTC 按需拉取（规划中）。
-      </p>
-      <div class="meta-grid">
-        <div class="data-item">
-          推流路径（function.path）：<code>{{ fn.path ?? '--' }}</code>
-        </div>
-        <div class="data-item">WebRTC 端口（MediaMTX）：29966</div>
+      <h3>ROV 摄像机原始视频流</h3>
+      <div class="meta-item">
+        <span class="label">WHEP 端点</span>
+        <code class="break">{{ resolvedUrl || '--' }}</code>
       </div>
     </section>
 
-    <section>
-      <h4>视频预览（占位）</h4>
-      <div class="video-placeholder">
-        <video controls muted playsinline></video>
-        <p class="muted">
-          实际拉流将使用 MediaMTX 的 WebRTC WHEP 端点；待视频链路落地后接入。
-        </p>
+    <section v-if="resolvedUrl">
+      <div class="video-frame">
+        <iframe
+          :src="resolvedUrl"
+          allow="autoplay; encrypted-media"
+          frameborder="0"
+        ></iframe>
+      </div>
+    </section>
+    <section v-else>
+      <div class="video-frame">
+        <div class="overlay">
+          <span>该船未声明 meidamtx_path，无法拉流</span>
+        </div>
       </div>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { ClientFunction } from '../../stores/app'
+import { buildWhepUrl } from '../../service/whep'
 
-defineProps<{ fn: ClientFunction }>()
+const MEDIAMTX_WEBRTC_PORT = 29966
+
+const props = defineProps<{ fn: ClientFunction }>()
+
+const streamPath = computed(() => {
+    const raw = (props.fn.meidamtx_path ?? props.fn.mediamtx_path) as string | undefined
+    return (raw ?? '').trim()
+})
+
+const resolvedUrl = computed(() =>
+    streamPath.value ? buildWhepUrl(streamPath.value, undefined, MEDIAMTX_WEBRTC_PORT) : ''
+)
 </script>
 
 <style scoped>
-.meta-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 8px;
+.camera-usv-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.data-item {
+h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   background: #21262d;
   border: 1px solid #30363d;
   padding: 8px 10px;
+  min-width: 0;
 }
 
-.video-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 12px;
-  background: #0d1117;
-  border: 1px dashed #30363d;
+.meta-item .label {
+  font-size: 12px;
+  color: #8b949e;
 }
 
-video {
+.meta-item code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.break {
+  word-break: break-all;
+}
+
+.video-frame {
+  position: relative;
   width: 100%;
-  max-width: 640px;
-  aspect-ratio: 16 / 9;
   background: #000;
+  border: 1px dashed #30363d;
+  aspect-ratio: 16 / 9;
 }
 
-@media (max-width: 900px) {
-  .meta-grid {
-    grid-template-columns: 1fr;
-  }
+.video-frame iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #f0f6fc;
+  font-size: 14px;
 }
 </style>

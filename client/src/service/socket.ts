@@ -16,7 +16,7 @@ class SocketClient {
     private store: ReturnType<typeof useAppStore>
 
     constructor() {
-        const url = `http://${window.location.hostname}:3000`
+        const url = window.location.origin
         console.log('链接到 Socket 服务器', url)
         this.socket = io(url)
         this.store = useAppStore()

@@ -4,11 +4,11 @@ import type { ClientFunction } from '../../stores/app'
 import MotorTailThruster from './MotorTailThruster.vue'
 import Gnss from './Gnss.vue'
 import MotorGnssDataExport from './MotorGnssDataExport.vue'
-import Logging from './Logging.vue'
 import MechanicalArm from './MechanicalArm.vue'
 import CameraUsv from './CameraUsv.vue'
 import CameraRovOriginal from './CameraRovOriginal.vue'
 import GenericJson from './GenericJson.vue'
+import Light from './Light.vue'
 
 export interface PanelRegistryEntry {
     functionName: string
@@ -41,11 +41,11 @@ const REGISTRY: PanelRegistryEntry[] = [
         component: MotorGnssDataExport
     },
     {
-        functionName: 'logging',
-        title: '客户端日志',
-        icon: 'L',
-        description: '展示并导出客户端上传的日志',
-        component: Logging
+        functionName: 'camera-usv',
+        title: 'USV 摄像机',
+        icon: 'C',
+        description: 'USV 侧 HIKVISION 摄像机视频推流',
+        component: CameraUsv
     },
     {
         functionName: 'mechanical-arm',
@@ -55,17 +55,24 @@ const REGISTRY: PanelRegistryEntry[] = [
         component: MechanicalArm
     },
     {
-        functionName: 'camera-usv',
-        title: 'USV 摄像机',
-        icon: 'C',
-        description: 'USV 侧 HIKVISION 摄像机视频推流',
-        component: CameraUsv
+        functionName: 'light',
+        title: 'ROV 灯光',
+        icon: 'L',
+        description: 'ROV 灯光',
+        component: Light
     },
     {
         functionName: 'camera-rov-original',
         title: 'ROV 原始视频',
         icon: 'C',
         description: 'ROV 原始视频流',
+        component: CameraRovOriginal
+    },
+    {
+        functionName: 'camera-rov-recog',
+        title: 'ROV 目标识别视频',
+        icon: 'C',
+        description: 'ROV 目标识别视频流',
         component: CameraRovOriginal
     }
 ]
