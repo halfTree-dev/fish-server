@@ -2,8 +2,8 @@
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-  color: #c9d1d9;
-  background-color: #0d1117;
+  color: #24292f;
+  background-color: #ffffff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -28,40 +28,40 @@ body,
 }
 
 ::-webkit-scrollbar-track {
-  background: #0d1117;
+  background: #ffffff;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #30363d;
-  border: 2px solid #0d1117;
+  background: #d0d7de;
+  border: 2px solid #ffffff;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #484f58;
+  background: #8c959f;
 }
 
 ::-webkit-scrollbar-corner {
-  background: #0d1117;
+  background: #ffffff;
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #30363d #0d1117;
+  scrollbar-color: #d0d7de #ffffff;
 }
 
 body {
   min-width: 320px;
-  background: #0d1117;
-  color: #c9d1d9;
+  background: #ffffff;
+  color: #24292f;
 }
 
 a {
-  color: #58a6ff;
+  color: #0969da;
   text-decoration: none;
 }
 
 a:hover {
-  color: #79c0ff;
+  color: #218bff;
 }
 
 h1,
@@ -69,7 +69,7 @@ h2,
 h3,
 h4 {
   margin-top: 0;
-  color: #f0f6fc;
+  color: #1f2328;
 }
 
 p {
@@ -80,8 +80,8 @@ section,
 pre,
 textarea,
 table {
-  background: #161b22;
-  border: 1px solid #30363d;
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
 }
 
 section {
@@ -90,20 +90,20 @@ section {
 }
 
 button {
-  border: 1px solid #30363d;
+  border: 1px solid #d0d7de;
   padding: 8px 12px;
   font-size: 14px;
   font-weight: 500;
   font-family: inherit;
-  color: #c9d1d9;
-  background: #21262d;
+  color: #24292f;
+  background: #f6f8fa;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 button:hover {
-  border-color: #8b949e;
-  background: #30363d;
+  border-color: #8c959f;
+  background: #eaeef2;
 }
 
 button:disabled {
@@ -115,10 +115,10 @@ input,
 select,
 textarea {
   border: none;
-  border-bottom: 1px solid #8b949e;
+  border-bottom: 1px solid #8c959f;
   background: inherit;
   outline: none;
-  color: #c9d1d9;
+  color: #24292f;
   padding: 8px 10px;
   font-family: inherit;
   font-size: 14px;
@@ -128,7 +128,7 @@ input:focus,
 select:focus,
 textarea:focus,
 button:focus-visible {
-  outline: 2px solid #1f6feb;
+  outline: 2px solid #0969da;
   outline-offset: 0;
 }
 
@@ -140,14 +140,14 @@ table {
 
 th,
 td {
-  border-bottom: 1px solid #30363d;
+  border-bottom: 1px solid #d0d7de;
   padding: 10px 12px;
   text-align: left;
 }
 
 th {
-  color: #f0f6fc;
-  background: #161b22;
+  color: #1f2328;
+  background: #f6f8fa;
 }
 
 tr:last-child td {
@@ -155,7 +155,7 @@ tr:last-child td {
 }
 
 label {
-  color: #c9d1d9;
+  color: #24292f;
 }
 
 .tag {
@@ -163,13 +163,13 @@ label {
   padding: 2px 8px;
   margin: 2px 4px 2px 0;
   font-size: 12px;
-  background: #21262d;
-  border: 1px solid #30363d;
-  color: #79c0ff;
+  background: #eaeef2;
+  border: 1px solid #d0d7de;
+  color: #0969da;
 }
 
 .muted {
-  color: #8b949e;
+  color: #57606a;
 }
 
 .role-badge {
@@ -177,7 +177,7 @@ label {
   padding: 2px 8px;
   font-size: 16px;
   font-weight: 600;
-  background: rgba(31, 111, 235, 0.18);
-  color: #79c0ff;
-  border: 1px solid rgba(31, 111, 235, 0.5);
+  background: rgba(9, 105, 218, 0.12);
+  color: #0969da;
+  border: 1px solid rgba(9, 105, 218, 0.5);
 }

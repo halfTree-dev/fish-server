@@ -83,12 +83,12 @@ function armAction(action: 'stretch' | 'shrink') {
 h3 {
   margin: 0;
   font-size: 16px;
-  color: #f0f6fc;
+  color: #1f2328;
 }
 
 .control-card {
-  background: #161b22;
-  border: 1px solid #30363d;
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
   padding: 12px;
   display: flex;
   flex-direction: column;
@@ -104,7 +104,7 @@ h3 {
 .group-title {
   font-size: 13px;
   font-weight: 600;
-  color: #c9d1d9;
+  color: #24292f;
 }
 
 .action-bar {
@@ -114,12 +114,12 @@ h3 {
 }
 
 .action-bar .primary {
-  border-color: #1f6feb;
-  background: rgba(31, 111, 235, 0.2);
-  color: #79c0ff;
+  border-color: #0969da;
+  background: rgba(9, 105, 218, 0.1);
+  color: #0969da;
 }
 
 .action-bar .primary:hover:not(:disabled) {
-  background: rgba(31, 111, 235, 0.32);
+  background: rgba(9, 105, 218, 0.18);
 }
 </style>

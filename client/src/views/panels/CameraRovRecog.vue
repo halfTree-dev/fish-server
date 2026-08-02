@@ -62,15 +62,15 @@ h3 {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  background: #21262d;
-  border: 1px solid #30363d;
+  background: #eaeef2;
+  border: 1px solid #d0d7de;
   padding: 8px 10px;
   min-width: 0;
 }
 
 .meta-item .label {
   font-size: 12px;
-  color: #8b949e;
+  color: #57606a;
 }
 
 .meta-item code {
@@ -86,8 +86,8 @@ h3 {
 .video-frame {
   position: relative;
   width: 100%;
-  background: #000;
-  border: 1px dashed #30363d;
+  background: #f6f8fa;
+  border: 1px dashed #d0d7de;
   aspect-ratio: 16 / 9;
 }
 
@@ -105,8 +105,8 @@ h3 {
   justify-content: center;
   text-align: center;
   padding: 16px;
-  background: rgba(0, 0, 0, 0.55);
-  color: #f0f6fc;
+  background: rgba(248, 250, 252, 0.9);
+  color: #1f2328;
   font-size: 14px;
 }
 </style>

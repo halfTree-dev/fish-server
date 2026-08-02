@@ -154,21 +154,21 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  background: #21262d;
-  border: 1px solid #30363d;
+  background: #eaeef2;
+  border: 1px solid #d0d7de;
   padding: 8px 10px;
   min-width: 0;
 }
 
 .stat-label {
   font-size: 12px;
-  color: #8b949e;
+  color: #57606a;
 }
 
 .stat-value {
   font-size: 15px;
   font-weight: 600;
-  color: #f0f6fc;
+  color: #1f2328;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -181,8 +181,8 @@ onBeforeUnmount(() => {
 
 .empty {
   padding: 16px;
-  border: 1px dashed #30363d;
-  background: #0d1117;
+  border: 1px dashed #d0d7de;
+  background: #ffffff;
   text-align: center;
 }
 
@@ -190,7 +190,7 @@ onBeforeUnmount(() => {
   flex: 1;
   min-height: 240px;
   width: 100%;
-  border: 1px solid #30363d;
+  border: 1px solid #d0d7de;
 }
 
 :deep(.usv-marker) {

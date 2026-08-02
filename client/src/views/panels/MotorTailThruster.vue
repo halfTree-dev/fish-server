@@ -426,21 +426,21 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  background: #21262d;
-  border: 1px solid #30363d;
+  background: #eaeef2;
+  border: 1px solid #d0d7de;
   padding: 8px 10px;
   min-width: 0;
 }
 
 .stat-label {
   font-size: 12px;
-  color: #8b949e;
+  color: #57606a;
 }
 
 .stat-value {
   font-size: 16px;
   font-weight: 600;
-  color: #f0f6fc;
+  color: #1f2328;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -450,18 +450,18 @@ onBeforeUnmount(() => {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #484f58;
+  background: #8c959f;
 }
 
 .status-dot.on {
-  background: #2ea043;
-  box-shadow: 0 0 0 3px rgba(46, 160, 67, 0.18);
+  background: #1a7f37;
+  box-shadow: 0 0 0 3px rgba(26, 127, 55, 0.2);
 }
 
 /* 控制卡片 */
 .control-card {
-  background: #161b22;
-  border: 1px solid #30363d;
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
   padding: 12px;
   display: flex;
   flex-direction: column;
@@ -480,9 +480,9 @@ onBeforeUnmount(() => {
 }
 
 .mode-tabs button.active {
-  border-color: #1f6feb;
-  background: rgba(31, 111, 235, 0.18);
-  color: #79c0ff;
+  border-color: #0969da;
+  background: rgba(9, 105, 218, 0.12);
+  color: #0969da;
 }
 
 .mode-content {
@@ -495,11 +495,11 @@ onBeforeUnmount(() => {
 }
 
 .hint .ok {
-  color: #7ee787;
+  color: #1a7f37;
 }
 
 .hint .warn {
-  color: #ffa198;
+  color: #cf222e;
 }
 
 /* 手动模式 */
@@ -521,12 +521,12 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 8px;
   font-size: 13px;
-  color: #c9d1d9;
+  color: #24292f;
 }
 
 .slider-cell .num {
   font-family: ui-monospace, Consolas, monospace;
-  color: #79c0ff;
+  color: #0969da;
   font-weight: 600;
 }
 
@@ -545,7 +545,7 @@ onBeforeUnmount(() => {
 
 .slider-cell input[type='range']::-webkit-slider-runnable-track {
   height: 6px;
-  background: #30363d;
+  background: #d0d7de;
   border-radius: 3px;
 }
 
@@ -556,13 +556,13 @@ onBeforeUnmount(() => {
   height: 16px;
   margin-top: -5px;
   border-radius: 50%;
-  background: #1f6feb;
-  border: 2px solid #0d1117;
+  background: #0969da;
+  border: 2px solid #ffffff;
 }
 
 .slider-cell input[type='range']::-moz-range-track {
   height: 6px;
-  background: #30363d;
+  background: #d0d7de;
   border-radius: 3px;
 }
 
@@ -570,8 +570,8 @@ onBeforeUnmount(() => {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #1f6feb;
-  border: 2px solid #0d1117;
+  background: #0969da;
+  border: 2px solid #ffffff;
 }
 
 .input-bar {
@@ -619,14 +619,14 @@ onBeforeUnmount(() => {
 .readout-label {
   flex: 0 0 48px;
   font-size: 13px;
-  color: #8b949e;
+  color: #57606a;
 }
 
 .readout-num {
   flex: 0 0 40px;
   text-align: right;
   font-family: ui-monospace, Consolas, monospace;
-  color: #f0f6fc;
+  color: #1f2328;
 }
 
 progress {
@@ -635,22 +635,22 @@ progress {
   appearance: none;
   -webkit-appearance: none;
   border: none;
-  background: #21262d;
+  background: #eaeef2;
   border-radius: 4px;
 }
 
 progress::-webkit-progress-bar {
-  background: #21262d;
+  background: #eaeef2;
   border-radius: 4px;
 }
 
 progress::-webkit-progress-value {
-  background: #1f6feb;
+  background: #0969da;
   border-radius: 4px;
 }
 
 progress::-moz-progress-bar {
-  background: #1f6feb;
+  background: #0969da;
   border-radius: 4px;
 }
 
@@ -662,20 +662,20 @@ progress::-moz-progress-bar {
 }
 
 .action-bar .primary {
-  border-color: #1f6feb;
-  background: rgba(31, 111, 235, 0.2);
-  color: #79c0ff;
+  border-color: #0969da;
+  background: rgba(9, 105, 218, 0.1);
+  color: #0969da;
 }
 
 .action-bar .primary:hover:not(:disabled) {
-  background: rgba(31, 111, 235, 0.32);
+  background: rgba(9, 105, 218, 0.18);
 }
 
 /* 图表区 */
 .chart-area-title {
   font-size: 13px;
   font-weight: 600;
-  color: #f0f6fc;
+  color: #1f2328;
   margin-bottom: 4px;
 }
 

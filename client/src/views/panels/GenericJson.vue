@@ -51,8 +51,8 @@ const rawText = computed(() => {
 }
 
 .data-item {
-  background: #21262d;
-  border: 1px solid #30363d;
+  background: #eaeef2;
+  border: 1px solid #d0d7de;
   padding: 8px 10px;
 }
 

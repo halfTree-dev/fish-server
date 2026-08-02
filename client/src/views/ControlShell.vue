@@ -100,8 +100,8 @@ function handleRelease() {
   gap: 16px;
   flex-wrap: wrap;
   padding: 12px 14px;
-  background: #161b22;
-  border: 1px solid #30363d;
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
   margin-bottom: 14px;
 }
 
@@ -137,21 +137,21 @@ function handleRelease() {
 }
 
 .role-badge.active {
-  background: rgba(46, 160, 67, 0.2);
-  border-color: rgba(46, 160, 67, 0.6);
-  color: #7ee787;
+  background: rgba(26, 127, 55, 0.15);
+  border-color: rgba(26, 127, 55, 0.6);
+  color: #1a7f37;
 }
 
 .role-badge.busy {
-  background: rgba(248, 81, 73, 0.18);
-  border-color: rgba(248, 81, 73, 0.55);
-  color: #ffa198;
+  background: rgba(207, 34, 46, 0.12);
+  border-color: rgba(207, 34, 46, 0.55);
+  color: #cf222e;
 }
 
 .role-badge.observer {
-  background: rgba(139, 148, 158, 0.18);
-  border-color: rgba(139, 148, 158, 0.5);
-  color: #c9d1d9;
+  background: rgba(87, 96, 106, 0.12);
+  border-color: rgba(87, 96, 106, 0.5);
+  color: #24292f;
 }
 
 .control-layout {

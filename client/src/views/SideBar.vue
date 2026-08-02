@@ -45,8 +45,8 @@ function isActive(functionName: string): boolean {
 <style scoped>
 .sidebar {
   width: 100%;
-  background: #161b22;
-  border: 1px solid #30363d;
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
   padding: 12px;
 }
 
@@ -79,15 +79,15 @@ li {
 }
 
 .side-item:hover:not(:disabled) {
-  border-color: #1f6feb;
-  background: #1c2330;
+  border-color: #0969da;
+  background: #ddf4ff;
 }
 
 .side-item.active {
   font-weight: 600;
-  color: #f0f6fc;
-  background: #1f6feb;
-  border-color: #1f6feb;
+  color: #ffffff;
+  background: #0969da;
+  border-color: #0969da;
 }
 
 .side-item:disabled {

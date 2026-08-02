@@ -154,7 +154,7 @@ function handleSelect(shipId: string) {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #c9d1d9;
+  color: #24292f;
 }
 
 .auth-message {
@@ -173,9 +173,9 @@ function handleSelect(shipId: string) {
 .empty-hint {
   text-align: center;
   padding: 36px 16px;
-  color: #8b949e;
-  background: #161b22;
-  border: 1px dashed #30363d;
+  color: #57606a;
+  background: #f6f8fa;
+  border: 1px dashed #d0d7de;
 }
 
 .ship-card {
@@ -184,15 +184,15 @@ function handleSelect(shipId: string) {
   justify-content: space-between;
   gap: 12px;
   padding: 14px 16px;
-  background: #161b22;
-  border: 1px solid #30363d;
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .ship-card:hover {
-  border-color: #1f6feb;
-  background: #1c2330;
+  border-color: #0969da;
+  background: #ddf4ff;
 }
 
 .ship-card.disabled {
@@ -201,8 +201,8 @@ function handleSelect(shipId: string) {
 }
 
 .ship-card.disabled:hover {
-  border-color: #30363d;
-  background: #161b22;
+  border-color: #d0d7de;
+  background: #f6f8fa;
 }
 
 .ship-card-main {
@@ -211,7 +211,7 @@ function handleSelect(shipId: string) {
 
 .ship-name {
   font-size: 18px;
-  color: #f0f6fc;
+  color: #1f2328;
   font-weight: 600;
   margin-bottom: 4px;
   overflow: hidden;

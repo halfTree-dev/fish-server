@@ -94,8 +94,8 @@ function fnOf(functionName: string) {
 }
 
 .grid-cell {
-  background: #0d1117;
-  border: 1px solid #30363d;
+  background: #ffffff;
+  border: 1px solid #d0d7de;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -108,8 +108,8 @@ function fnOf(functionName: string) {
   align-items: center;
   gap: 8px;
   padding: 4px 12px;
-  background: #161b22;
-  border-bottom: 1px solid #30363d;
+  background: #f6f8fa;
+  border-bottom: 1px solid #d0d7de;
 }
 
 .cell-icon {
@@ -120,21 +120,21 @@ function fnOf(functionName: string) {
   flex: 1;
   font-size: 14px;
   font-weight: 600;
-  color: #f0f6fc;
+  color: #1f2328;
 }
 
 .cell-close {
   background: transparent;
   border: 1px solid transparent;
-  color: #8b949e;
+  color: #57606a;
   font-size: 18px;
   line-height: 1;
   padding: 2px 8px;
 }
 
 .cell-close:hover {
-  background: #30363d;
-  color: #f0f6fc;
+  background: #d0d7de;
+  color: #1f2328;
 }
 
 .cell-body {
@@ -146,10 +146,10 @@ function fnOf(functionName: string) {
 .empty-content {
   grid-column: 1 / -1;
   text-align: center;
-  color: #8b949e;
+  color: #57606a;
   padding: 80px 16px;
-  border: 1px dashed #30363d;
-  background: #0d1117;
+  border: 1px dashed #d0d7de;
+  background: #ffffff;
 }
 
 @media (max-width: 1100px) {
