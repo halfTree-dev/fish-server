@@ -61,6 +61,46 @@ const markerIcon = L.divIcon({
     iconAnchor: [8, 8]
 })
 
+// WGS-84 -> GCJ-02 坐标转换
+const PI = Math.PI
+const A = 6378245.0
+const EE = 0.00669342162296594323
+
+function outOfChina(lat: number, lng: number): boolean {
+    return !(lng > 73.66 && lng < 135.05 && lat > 3.86 && lat < 53.55)
+}
+
+function transformLat(lng: number, lat: number): number {
+    let ret = -100.0 + 2.0 * lng + 3.0 * lat + 0.2 * lat * lat + 0.1 * lng * lat + 0.2 * Math.sqrt(Math.abs(lng))
+    ret += ((20.0 * Math.sin(6.0 * lng * PI) + 20.0 * Math.sin(2.0 * lng * PI)) * 2.0) / 3.0
+    ret += ((20.0 * Math.sin(lat * PI) + 40.0 * Math.sin((lat / 3.0) * PI)) * 2.0) / 3.0
+    ret += ((160.0 * Math.sin((lat / 12.0) * PI) + 320.0 * Math.sin((lat * PI) / 30.0)) * 2.0) / 3.0
+    return ret
+}
+
+function transformLng(lng: number, lat: number): number {
+    let ret = 300.0 + lng + 2.0 * lat + 0.1 * lng * lng + 0.1 * lng * lat + 0.1 * Math.sqrt(Math.abs(lng))
+    ret += ((20.0 * Math.sin(6.0 * lng * PI) + 20.0 * Math.sin(2.0 * lng * PI)) * 2.0) / 3.0
+    ret += ((20.0 * Math.sin(lng * PI) + 40.0 * Math.sin((lng / 3.0) * PI)) * 2.0) / 3.0
+    ret += ((150.0 * Math.sin((lng / 12.0) * PI) + 300.0 * Math.sin((lng / 30.0) * PI)) * 2.0) / 3.0
+    return ret
+}
+
+function wgs84ToGcj02(wgsLat: number, wgsLng: number): { latitude: number; longitude: number } {
+    if (outOfChina(wgsLat, wgsLng)) {
+        return { latitude: wgsLat, longitude: wgsLng }
+    }
+    let dLat = transformLat(wgsLng - 105.0, wgsLat - 35.0)
+    let dLng = transformLng(wgsLng - 105.0, wgsLat - 35.0)
+    const radLat = (wgsLat / 180.0) * PI
+    let magic = Math.sin(radLat)
+    magic = 1 - EE * magic * magic
+    const sqrtMagic = Math.sqrt(magic)
+    dLat = (dLat * 180.0) / (((A * (1 - EE)) / (magic * sqrtMagic)) * PI)
+    dLng = (dLng * 180.0) / ((A / sqrtMagic) * Math.cos(radLat) * PI)
+    return { latitude: wgsLat + dLat, longitude: wgsLng + dLng }
+}
+
 function parseCoordinate(raw: any, direction: string, isLatitude: boolean): number | null {
     const numeric = Number(raw)
     if (!Number.isFinite(numeric)) return null
@@ -95,7 +135,8 @@ const parsedPosition = computed(() => {
 
 function updateMarker(position: { latitude: number; longitude: number }) {
     if (!map) return
-    const latlng = L.latLng(position.latitude, position.longitude)
+    const gcj = wgs84ToGcj02(position.latitude, position.longitude)
+    const latlng = L.latLng(gcj.latitude, gcj.longitude)
     if (!marker) {
         marker = L.marker(latlng, { icon: markerIcon }).addTo(map)
     } else {
@@ -107,8 +148,9 @@ function updateMarker(position: { latitude: number; longitude: number }) {
 onMounted(() => {
     if (!mapContainer.value) return
     map = L.map(mapContainer.value).setView([31.2304, 121.4737], 12)
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap contributors'
+    L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}', {
+        subdomains: ['1', '2', '3', '4'],
+        attribution: '&copy; 高德地图'
     }).addTo(map)
     if (parsedPosition.value) {
         updateMarker(parsedPosition.value)

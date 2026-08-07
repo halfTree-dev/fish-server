@@ -19,7 +19,7 @@
             :disabled="!store.isControlActive"
             @click="enableArm(false)"
           >
-            关停机械手舵机
+            复位机械手舵机
           </button>
         </div>
       </div>
@@ -32,14 +32,14 @@
             :disabled="!store.isControlActive"
             @click="armAction('stretch')"
           >
-            张开
+            抓取
           </button>
           <button
             type="button"
             :disabled="!store.isControlActive"
             @click="armAction('shrink')"
           >
-            缩紧
+            放开
           </button>
         </div>
       </div>
